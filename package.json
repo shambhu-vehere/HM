@@ -1,0 +1,16 @@
+{
+  "name": "probe-lb-link-status",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "install:all": "npm install --prefix backend && npm install --prefix frontend",
+    "sync-config": "node scripts/sync-config.js",
+    "api": "npm run dev --prefix backend",
+    "gui": "npm run dev --prefix frontend",
+    "dev": "concurrently \"npm run api\" \"npm run gui\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "js-yaml": "^4.1.0"
+  }
+}

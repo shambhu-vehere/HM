@@ -1,0 +1,16 @@
+{
+  "systems": [
+    {
+      "id": "default",
+      "name": "Default System"
+    },
+    {
+      "id": "01e9eebe-10d2-4b84-8182-06d1ab13ae48",
+      "name": "Mithi1"
+    },
+    {
+      "id": "6838b882-2a2f-4084-8ab6-b5b66705d1be",
+      "name": "Mithi2"
+    }
+  ]
+}

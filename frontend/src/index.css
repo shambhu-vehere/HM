@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+/* Global theme color – sky-blue by default; change here to rebrand (e.g. red: #c0262e, #8E1B28, #9E2A31) */
+@theme {
+  --color-theme: #0ea5e9;        /* primary – sidebar, table headers, accents */
+  --color-theme-dark: #0284c7;   /* hover states */
+  --color-theme-darker: #0369a1; /* active/selected state */
+  --color-status-inactive: #f87171; /* light-red for Inactive, Unknown, - (Probe Statistics / Probe File Count) */
+}
+
+/* Class-based dark mode (toggle via .dark on html) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Application runs on a fixed dark theme — default body/html backgrounds
+   are dark-slate (gray-900) so there's no white flash before React mounts. */
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+  html {
+    color-scheme: dark;
+    background-color: #111827;
+  }
+  body {
+    background-color: #111827; /* gray-900 */
+    color: #e5e7eb; /* gray-200 */
+  }
+
+  /*
+   * Tailwind v4's preflight resets `button { cursor: default }` which makes
+   * interactive elements feel dead on hover. Restore the pointer cursor so
+   * buttons, summary toggles, role/tabs, and native labels reliably show a
+   * hand on hover. Disabled buttons keep the not-allowed cursor.
+   */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  label:has(> input[type="checkbox"]),
+  label:has(> input[type="radio"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [role="button"][aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+}
+
+/*
+ * `.scrollbar-glass` — dark, translucent scrollbar that blends with
+ * glassmorphism panels (e.g. Profile Settings). Default browser scrollbars
+ * render on a white track that clashes with the dark glass background;
+ * this override keeps the scroll area visually consistent with the panel.
+ */
+.scrollbar-glass {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+}
+.scrollbar-glass::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.scrollbar-glass::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-glass::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.3);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.scrollbar-glass::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(148, 163, 184, 0.55);
+}
+.scrollbar-glass::-webkit-scrollbar-corner {
+  background: transparent;
+}

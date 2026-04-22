@@ -1,0 +1,74 @@
+{
+  "devices": [
+    {
+      "id": "19a1843f-0af2-4eb0-9759-d7ebc19061eb",
+      "name": "Haldighati",
+      "system": "default",
+      "os": {
+        "host": "10.1.4.9",
+        "username": "vehere",
+        "passwordEnc": "pkpkpkpkpkQ7IyP2nPHzI9unh6003Xof8Do5114RuXblbIBxT2ZL2jXEa0dejp8fM/"
+      },
+      "ilo": {
+        "host": "10.1.4.90",
+        "username": "administrator",
+        "passwordEnc": "pkpkpkpkpk1KhHS67e8NUz+gz8ejrWdNX+1eQT7Vwv9Dc8YcViqRQK8ggKS54="
+      },
+      "osSensors": [
+        "ping",
+        {
+          "name": "probe",
+          "configPath": "/etc/systemd/system/mlprobedataclean.service"
+        },
+        {
+          "name": "recon",
+          "configPath": "/etc/systemd/system/recon.service"
+        },
+        {
+          "name": "cron",
+          "configPath": "/etc/crontab"
+        },
+        {
+          "name": "elasticsearch",
+          "configPath": "/etc/init.d/elasticsearch"
+        },
+        {
+          "name": "ssh",
+          "configPath": "/etc/X11/Xsession.d/90x11-common_ssh-agent"
+        },
+        {
+          "name": "/var/lib/raw",
+          "configPath": ""
+        }
+      ],
+      "iloSensors": []
+    },
+    {
+      "id": "03bee677-5b1c-4e50-9d6c-e7518144b7d6",
+      "name": "SRS",
+      "system": "default",
+      "os": {
+        "host": "10.1.3.219",
+        "username": "vehere",
+        "passwordEnc": "pkpkpkpkpkwt4LMewpar6jmAvd07svzhftNk9WtDamvt+0oBiASiKNoV+s+r/nr3QJ"
+      },
+      "ilo": {
+        "host": "10.1.4.90",
+        "username": "administrator",
+        "passwordEnc": "pkpkpkpkpkwtjdFYDpx/n2DXcqgvQFtLBdABWsAdAfSeKEUo/kO9P7+VR8t/Y="
+      },
+      "osSensors": [
+        "ping",
+        "ssh",
+        "probe",
+        "recon",
+        "elasticsearch",
+        {
+          "name": "sss",
+          "configPath": ""
+        }
+      ],
+      "iloSensors": []
+    }
+  ]
+}

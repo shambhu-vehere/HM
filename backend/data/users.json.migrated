@@ -1,0 +1,9 @@
+{
+  "users": [
+    {
+      "username": "admin",
+      "passwordEnc": "pkpkpkpkpkDffMrq0SZVPbuOFL11vW8n1h1jk13bTgL5kmAQHwpQ==",
+      "role": "admin"
+    }
+  ]
+}

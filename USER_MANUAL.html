@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Health Monitoring - User Manual</title>
+    <style>
+      :root {
+        --text: #111827;
+        --muted: #6b7280;
+        --border: #e5e7eb;
+      }
+      body {
+        margin: 0;
+        padding: 28px;
+        font-family: Arial, Helvetica, sans-serif;
+        color: var(--text);
+        line-height: 1.45;
+      }
+      h1 {
+        margin: 0 0 10px 0;
+        font-size: 26px;
+      }
+      h2 {
+        margin-top: 26px;
+        font-size: 18px;
+        border-top: 1px solid var(--border);
+        padding-top: 14px;
+      }
+      p {
+        margin: 10px 0;
+        color: var(--muted);
+      }
+      .note {
+        background: #f9fafb;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 12px 14px;
+        margin: 12px 0;
+        color: var(--text);
+      }
+      .toc a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .toc ul {
+        padding-left: 18px;
+        margin: 8px 0 0 0;
+      }
+      figure {
+        margin: 12px 0 24px 0;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+        background: white;
+      }
+      figure img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      figcaption {
+        padding: 10px 12px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .section-break {
+        page-break-before: always;
+      }
+      @media print {
+        body {
+          padding: 14px;
+        }
+        figure {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Health Monitoring - User Manual</h1>
+      <p>Probe / Message Transport / Important Services monitoring dashboard (with screenshots captured automatically).</p>
+      <div class="note">
+        Convert to PDF: open this HTML file in Chrome/Edge and use <b>Print</b> → <b>Save as PDF</b>.
+      </div>
+    </header>
+
+    <section class="toc">
+      <h2>Table of Contents</h2>
+      <ul>
+        <li><a href="#login">Login</a></li>
+        <li><a href="#dashboard">Dashboard</a></li>
+        <li><a href="#probe_stats">Probe Statistics</a></li>
+        <li><a href="#probe_file_count">Probe File Count</a></li>
+        <li><a href="#message_transport">Message Transport</a></li>
+        <li><a href="#important_services">Important Services</a></li>
+        <li><a href="#user_management">User Management</a></li>
+        <li><a href="#audit_trail">Audit Trail</a></li>
+        <li><a href="#configuration">Configuration</a></li>
+      </ul>
+    </section>
+
+    <section id="login" class="section-break">
+      <h2>1. Login</h2>
+      <p>Use your configured username/password.</p>
+      <figure>
+        <img src="./screenshots/login_01.png" alt="Login screenshot" />
+        <figcaption>Login page</figcaption>
+      </figure>
+    </section>
+
+    <section id="dashboard" class="section-break">
+      <h2>2. Dashboard</h2>
+      <p>Overview of Probe / Message Transport / Important Services.</p>
+      <figure>
+        <img src="./screenshots/dashboard_01.png" alt="Dashboard screenshot" />
+        <figcaption>Dashboard overview</figcaption>
+      </figure>
+    </section>
+
+    <section id="probe_stats" class="section-break">
+      <h2>3. Probe Statistics</h2>
+      <p>Click column headers to sort. Use the Group by dropdown in the page header.</p>
+      <figure>
+        <img src="./screenshots/probe_stats_01.png" alt="Probe statistics screenshot" />
+        <figcaption>Probe Statistics page</figcaption>
+      </figure>
+    </section>
+
+    <section id="probe_file_count" class="section-break">
+      <h2>4. Probe File Count</h2>
+      <p>Per-host file counts and recon status. Sorting/grouping is available.</p>
+      <figure>
+        <img src="./screenshots/probe_file_count_01.png" alt="Probe file count screenshot" />
+        <figcaption>Probe File Count page</figcaption>
+      </figure>
+    </section>
+
+    <section id="message_transport" class="section-break">
+      <h2>5. Message Transport</h2>
+      <p>Per-host file counts for Message Transport (Logstash).</p>
+      <figure>
+        <img src="./screenshots/message_transport_01.png" alt="Message transport screenshot" />
+        <figcaption>Message Transport page</figcaption>
+      </figure>
+    </section>
+
+    <section id="important_services" class="section-break">
+      <h2>6. Important Services</h2>
+      <p>Draggable grid of service boxes. Layout is saved and persists across restarts.</p>
+      <figure>
+        <img src="./screenshots/services_01.png" alt="Important services screenshot" />
+        <figcaption>Important Services (draggable grid)</figcaption>
+      </figure>
+    </section>
+
+    <section id="user_management" class="section-break">
+      <h2>7. User Management</h2>
+      <p>Create, delete, and reset passwords.</p>
+      <figure>
+        <img src="./screenshots/user_mgmt_01.png" alt="User management screenshot" />
+        <figcaption>User Management page</figcaption>
+      </figure>
+    </section>
+
+    <section id="audit_trail" class="section-break">
+      <h2>8. Audit Trail</h2>
+      <p>Day-wise audit logs with filtering and export.</p>
+      <figure>
+        <img src="./screenshots/audit_trail_01.png" alt="Audit trail screenshot" />
+        <figcaption>Audit Trail page</figcaption>
+      </figure>
+    </section>
+
+    <section id="configuration" class="section-break">
+      <h2>9. Configuration</h2>
+      <p>Configuration tabs manage Probe / Message Transport / Important Services, server polling, audit retention, and certificate.</p>
+
+      <h3 style="margin: 16px 0 6px 0; font-size: 14px;">Configuration → PROBE</h3>
+      <figure>
+        <img src="./screenshots/config_probe_01.png" alt="Configuration probe screenshot" />
+        <figcaption>Configuration → Probe</figcaption>
+      </figure>
+
+      <h3 style="margin: 16px 0 6px 0; font-size: 14px;">Configuration → Message Transport</h3>
+      <figure>
+        <img src="./screenshots/config_message_transport_01.png" alt="Configuration message transport screenshot" />
+        <figcaption>Configuration → Message Transport</figcaption>
+      </figure>
+
+      <h3 style="margin: 16px 0 6px 0; font-size: 14px;">Configuration → Important Services</h3>
+      <figure>
+        <img src="./screenshots/config_important_services_01.png" alt="Configuration important services screenshot" />
+        <figcaption>Configuration → Important Services</figcaption>
+      </figure>
+
+      <h3 style="margin: 16px 0 6px 0; font-size: 14px;">Configuration → Server Polling</h3>
+      <figure>
+        <img src="./screenshots/config_polling_01.png" alt="Configuration polling screenshot" />
+        <figcaption>Configuration → Server Polling</figcaption>
+      </figure>
+
+      <h3 style="margin: 16px 0 6px 0; font-size: 14px;">Configuration → Audit Trail</h3>
+      <figure>
+        <img src="./screenshots/config_audit_01.png" alt="Configuration audit screenshot" />
+        <figcaption>Configuration → Audit Trail</figcaption>
+      </figure>
+
+      <h3 style="margin: 16px 0 6px 0; font-size: 14px;">Configuration → Certificate</h3>
+      <figure>
+        <img src="./screenshots/config_certificate_01.png" alt="Configuration certificate screenshot" />
+        <figcaption>Configuration → Certificate</figcaption>
+      </figure>
+    </section>
+
+    <footer>
+      <p style="margin-top: 26px; font-size: 12px;">
+        Screenshots captured from your running UI at 1280x720 and embedded here for PDF export.
+      </p>
+    </footer>
+  </body>
+</html>
+

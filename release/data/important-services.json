@@ -1,0 +1,52 @@
+[
+  {
+    "ip": "10.1.3.19",
+    "label": "ES #05",
+    "role": "Elasticsearch",
+    "services": [
+      "elasticsearch"
+    ],
+    "username": "vehere",
+    "password": "pkpkpkpkpkFcvkgusaySZ9IA67uaZ19g28hVhnGXy1M/E8mooTWk/ejhuOCSmmh0I="
+  },
+  {
+    "ip": "10.1.3.9",
+    "label": "ES #01",
+    "role": "Elasticsearch",
+    "services": [
+      "elasticsearch"
+    ],
+    "username": "vehere",
+    "password": "pkpkpkpkpkXBd/loDS7Tyei0yT1ZekcRA/MMjXrnlafNB6MoOCmkNPqiq6fdYg1bc="
+  },
+  {
+    "ip": "10.1.3.235",
+    "label": "ES #02",
+    "role": "Elasticsearch",
+    "services": [
+      "elasticsearch"
+    ],
+    "username": "vehere",
+    "password": "pkpkpkpkpklHuaeT8l90p4Bssfjpf9TujfNtgaZV8NLMK6pNs6wkx5ddiSD2s0npqD"
+  },
+  {
+    "ip": "10.1.3.235",
+    "label": "ES #03",
+    "role": "Probe",
+    "services": [
+      "probe"
+    ],
+    "username": "vehere",
+    "password": "pkpkpkpkpkjTjRlBtT6cNuaSqlgrJSZuuUrPFsvcljVPD2uLwrQVfT6xklych/BW6z"
+  },
+  {
+    "ip": "10.1.3.235",
+    "label": "ES #04",
+    "role": "LB",
+    "services": [
+      "lb"
+    ],
+    "username": "vehere",
+    "password": "pkpkpkpkpkEh5mtqhvWV4Ap296+29ATOJ3r28jI0BN4ILSTMn0mOaS9HAEI8kQ7Z/V"
+  }
+]

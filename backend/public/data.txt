@@ -1,0 +1,92 @@
+const probes = [
+  {
+    host: process.env.SSH_HOST1,
+    username: process.env.SSH_USERNAME1,
+    password: process.env.SSH_PASSWORD1,
+  },
+  {
+    host: process.env.SSH_HOST2,
+    username: process.env.SSH_USERNAME2,
+    password: process.env.SSH_PASSWORD2,
+  },
+  {
+    host: process.env.SSH_HOST3,
+    username: process.env.SSH_USERNAME3,
+    password: process.env.SSH_PASSWORD3,
+  },
+  {
+    host: process.env.SSH_HOST4,
+    username: process.env.SSH_USERNAME4,
+    password: process.env.SSH_PASSWORD4,
+  },
+  {
+    host: process.env.SSH_HOST5,
+    username: process.env.SSH_USERNAME5,
+    password: process.env.SSH_PASSWORD5,
+  },
+  {
+    host: process.env.SSH_HOST6,
+    username: process.env.SSH_USERNAME6,
+    password: process.env.SSH_PASSWORD6,
+  },
+  {
+    host: process.env.SSH_HOST7,
+    username: process.env.SSH_USERNAME7,
+    password: process.env.SSH_PASSWORD7,
+  },
+  {
+    host: process.env.SSH_HOST8,
+    username: process.env.SSH_USERNAME8,
+    password: process.env.SSH_PASSWORD8,
+  },
+  {
+    host: process.env.SSH_HOST9,
+    username: process.env.SSH_USERNAME9,
+    password: process.env.SSH_PASSWORD9,
+  },
+  {
+    host: process.env.SSH_HOST10,
+    username: process.env.SSH_USERNAME10,
+    password: process.env.SSH_PASSWORD10,
+  },
+  {
+    host: process.env.SSH_HOST11,
+    username: process.env.SSH_USERNAME11,
+    password: process.env.SSH_PASSWORD11,
+  },
+  {
+    host: process.env.SSH_HOST12,
+    username: process.env.SSH_USERNAME12,
+    password: process.env.SSH_PASSWORD12,
+  },
+  {
+    host: process.env.SSH_HOST13,
+    username: process.env.SSH_USERNAME13,
+    password: process.env.SSH_PASSWORD13,
+  },
+  {
+    host: process.env.SSH_HOST14,
+    username: process.env.SSH_USERNAME14,
+    password: process.env.SSH_PASSWORD14,
+  },
+  {
+    host: process.env.SSH_HOST15,
+    username: process.env.SSH_USERNAME15,
+    password: process.env.SSH_PASSWORD15,
+  },
+  {
+    host: process.env.SSH_HOST16,
+    username: process.env.SSH_USERNAME16,
+    password: process.env.SSH_PASSWORD16,
+  },
+  {
+    host: process.env.SSH_HOST17,
+    username: process.env.SSH_USERNAME17,
+    password: process.env.SSH_PASSWORD17,
+  },
+  {
+    host: process.env.SSH_HOST18,
+    username: process.env.SSH_USERNAME18,
+    password: process.env.SSH_PASSWORD18,
+  },
+];

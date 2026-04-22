@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-ssr/
+build/
+*.local
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# IDE and OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Backend runtime / generated
+backend/audit-logs/
+backend/errorlogs.txt
+backend/components/downTimestamps.json
+backend/components/bandwidthTimestamps.json
+backend/data/.password-enc-key
+
+# (Optional) generated encryption key inside packaged release
+release/backend/data/.password-enc-key
+
+# Frontend
+frontend/.env

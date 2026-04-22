@@ -1,0 +1,9 @@
+[
+  {
+    "id": "b96fea4e-9423-4f4b-836c-8d7e90fc1c87",
+    "name": "File-Count",
+    "enabled": true,
+    "scriptText": "#!/bin/bash\n\n# Updated Header with Probe and Recon\necho \"COLS=ipdr0,ipdr1,ipdr2,ipdr3,ipdr4,ipdr5,ipdr6,ipdr7,ipdr8,ipdr9,dpi,Probe,Recon\"\n\n# Define the paths (Bash will automatically expand the [0-9] glob)\nTARGETS=(/var/log/vehere/dpi/ipdr[0-9] /var/log/vehere/dpi/dpi)\n\n# 1. Process Directory Counts\nfor dir in \"${TARGETS[@]}\"; do\n    if [ -d \"$dir\" ]; then\n        label=$(basename \"$dir\")\n        # Count files only (excluding directories) inside the folder\n        value=$(find \"$dir\" -maxdepth 1 -type f | wc -l)\n        echo \"$label,$value\"\n    fi\ndone\n\n# 2. Check Probe Service Status\nif systemctl is-active --quiet probe; then\n    echo \"Probe,Up\"\nelse\n    echo \"Probe,Down\"\nfi\n\n# 3. Check Recon Service Status\nif systemctl is-active --quiet recon; then\n    echo \"Recon,Up\"\nelse\n    echo \"Recon,Down\"\nfi",
+    "updatedAt": "2026-03-23T06:41:29.005Z"
+  }
+]
