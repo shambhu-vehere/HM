@@ -11,6 +11,7 @@
  * changes, so pollers can safely call them every tick.
  */
 import { getClient, getIndices } from "./esClient.js";
+import { insertAlert as sqliteInsertAlert } from "../database/db.js";
 
 const lastStatusByKey = new Map();
 
@@ -43,7 +44,23 @@ export function logEvent({
       .index({ index, document: doc })
       .catch((err) => console.warn(" Event write failed:", err.message));
   } catch (err) {
-    // Backend not yet connected to ES, ignore.
+    // Backend not yet connected to data store, ignore.
+  }
+
+  // Additive: mirror warning / critical events into the SQLite sidecar so
+  // alarm history survives a restart. Info-level events are skipped to keep
+  // the alerts table focused on actionable items. Failures are swallowed.
+  try {
+    const sev = String(severity || "info").toLowerCase();
+    if (sev === "warning" || sev === "critical") {
+      const type = String(category || "generic");
+      const message =
+        String(title || "") ||
+        `${type} ${String(target || source || "")} -> ${String(toStatus ?? "")}`.trim();
+      sqliteInsertAlert(type, message, sev);
+    }
+  } catch (_) {
+    // never fail the event hot path on SQLite issues.
   }
 }
 

@@ -1,7 +1,0 @@
-{
-  "compact": true,
-  "rowPaddingYPx": 6,
-  "cellFontSizePx": 12,
-  "probeLogPath": "/var/log/probe/\"date +%a\"_*.log",
-  "probeLbLogPath": "/var/log/lb/stats_*.log"
-}

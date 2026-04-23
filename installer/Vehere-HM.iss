@@ -1,17 +1,15 @@
 ; Vehere-HM single-file Windows installer.
 ;
 ; Produces a single Setup.exe that deploys:
-;   - Elasticsearch 8 (bundled JDK)
 ;   - Portable Node.js runtime
 ;   - Backend (Express)
 ;   - Compiled frontend (served by backend)
-;   - NSSM to wrap backend + ES as Windows Services
+;   - NSSM to wrap the backend as a Windows Service
 ;
 ; The installer:
-;   - Installs services Vehere-HM-ES and Vehere-HM-API
-;   - On first install: generates an ES password, writes it to data\.es-password
-;   - Starts both services and waits until ES responds
-;   - Creates a Start Menu shortcut that opens the app in the default browser
+;   - Installs service Vehere-HM-API
+;   - Starts the service and creates a Start Menu shortcut that opens the app
+;     in the default browser
 ;
 ; Invoked by scripts/build-installer.ps1 which passes AppStageDir + OutputDir.
 
@@ -67,8 +65,6 @@ Name: "{app}\certs"; Permissions: everyone-modify
 Name: "{app}\audit-logs"; Permissions: everyone-modify
 Name: "{app}\backend\data"; Permissions: everyone-modify
 Name: "{app}\backend\audit-logs"; Permissions: everyone-modify
-Name: "{app}\elasticsearch\data"; Permissions: everyone-modify
-Name: "{app}\elasticsearch\logs"; Permissions: everyone-modify
 
 [Icons]
 Name: "{group}\Open Vehere-HM"; Filename: "{#DefaultUrl}"
@@ -79,16 +75,15 @@ Name: "{autodesktop}\Vehere-HM"; Filename: "{#DefaultUrl}"; Tasks: desktopicon
 Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription: "Additional shortcuts:"
 
 [Run]
-; 1. First-boot ES: disable security for single-node localhost. Idempotent.
-Filename: "powershell.exe"; Parameters: "-ExecutionPolicy Bypass -NoProfile -File ""{app}\installer-scripts\setup-es.ps1"" -AppDir ""{app}"""; \
-  StatusMsg: "Preparing Elasticsearch..."; Flags: runhidden waituntilterminated
-; 2. Install both services (NSSM). Uses {app} paths.
+; 1. Install the backend service (NSSM). Uses {app} paths. (Elasticsearch
+;    service removed; all data now lives in the in-memory stub + the SQLite
+;    sidecar at {app}\backend\data\monitor.db.)
 Filename: "powershell.exe"; Parameters: "-ExecutionPolicy Bypass -NoProfile -File ""{app}\installer-scripts\install-services.ps1"" -AppDir ""{app}"""; \
   StatusMsg: "Installing Vehere-HM services..."; Flags: runhidden waituntilterminated
-; 3. Start ES + wait for healthy + seed admin + start backend.
+; 2. Start the backend + seed the default admin user.
 Filename: "powershell.exe"; Parameters: "-ExecutionPolicy Bypass -NoProfile -File ""{app}\installer-scripts\start-and-seed.ps1"" -AppDir ""{app}"""; \
   StatusMsg: "Starting services and seeding admin user..."; Flags: runhidden waituntilterminated
-; 4. Open the app in the default browser on finish.
+; 3. Open the app in the default browser on finish.
 Filename: "{#DefaultUrl}"; Description: "Launch Vehere-HM"; Flags: shellexec postinstall nowait skipifsilent
 
 [UninstallRun]
@@ -100,5 +95,3 @@ Type: filesandordirs; Name: "{app}\data"
 Type: filesandordirs; Name: "{app}\logs"
 Type: filesandordirs; Name: "{app}\audit-logs"
 Type: filesandordirs; Name: "{app}\backend\audit-logs"
-Type: filesandordirs; Name: "{app}\elasticsearch\data"
-Type: filesandordirs; Name: "{app}\elasticsearch\logs"

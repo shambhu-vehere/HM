@@ -4,32 +4,83 @@ import { HiEye, HiEyeSlash } from "react-icons/hi2";
 import loginimage from "./../assets/loginimage.jpg";
 import { useApiBaseUrl } from "../contexts/ApiConfigContext";
 
+// Translate a thrown fetch error into a message that actually tells the user
+// (and us) what went wrong, instead of collapsing every failure into the old
+// useless "Login failed. Please try again." line.
+function describeNetworkFailure(targetUrl) {
+  try {
+    const parsed = new URL(targetUrl);
+    const pageProto =
+      typeof window !== "undefined" && window.location?.protocol
+        ? window.location.protocol
+        : "http:";
+    if (pageProto === "https:" && parsed.protocol === "http:") {
+      return (
+        `Cannot reach the API at ${targetUrl} from an https:// page ` +
+        `(mixed-content block). Open the UI over http:// instead, or disable ` +
+        `gui.https in config.yml for dev.`
+      );
+    }
+    return (
+      `Could not reach the backend at ${targetUrl}. ` +
+      `Make sure the "Backend" window is running and port ${parsed.port || "7777"} ` +
+      `is not blocked by a firewall.`
+    );
+  } catch {
+    return "Could not reach the backend. Make sure the Backend window is running.";
+  }
+}
+
 const Login = () => {
   const apiBaseUrl = useApiBaseUrl();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
   const navigate = useNavigate();
 
   const handleLogin = async (e) => {
     e.preventDefault();
     setError("");
+    if (!username || !password) {
+      setError("Please enter both username and password.");
+      return;
+    }
+    setBusy(true);
+    const loginUrl = `${apiBaseUrl}/login`;
     try {
-      const res = await fetch(`${apiBaseUrl}/login`, {
+      const res = await fetch(loginUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username, password }),
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
-        localStorage.setItem("currentUser", JSON.stringify({ username: data.user?.username || username }));
+        localStorage.setItem(
+          "currentUser",
+          JSON.stringify({ username: data.user?.username || username })
+        );
         navigate("/dashboard");
-      } else {
+        return;
+      }
+      if (res.status === 401) {
         setError(data.error || "Invalid username or password.");
+      } else if (res.status === 400) {
+        setError(data.error || "Please enter both username and password.");
+      } else {
+        setError(
+          data.error ||
+            `Login failed (HTTP ${res.status}). Check the Backend window for details.`
+        );
       }
     } catch (err) {
-      setError("Login failed. Please try again.");
+      // fetch() only throws for hard network failures (DNS, refused,
+      // CORS rejection, mixed-content block). Surface the real reason so
+      // the user isn't left guessing why login "failed".
+      setError(describeNetworkFailure(loginUrl));
+    } finally {
+      setBusy(false);
     }
   };
 
@@ -99,9 +150,10 @@ const Login = () => {
           {/* Login Button */}
           <button
             type="submit"
-            className="bg-blue-500 hover:bg-blue-600 text-white font-semibold rounded-md py-2 px-4 w-full"
+            disabled={busy}
+            className="bg-blue-500 hover:bg-blue-600 disabled:bg-blue-300 disabled:cursor-not-allowed text-white font-semibold rounded-md py-2 px-4 w-full"
           >
-            Login
+            {busy ? "Signing in..." : "Login"}
           </button>
         </form>
       </div>

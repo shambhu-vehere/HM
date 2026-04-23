@@ -49,7 +49,8 @@ Remove-ServiceIfExists $apiService
 & $nssm set $apiService AppRotateFiles 1 | Out-Null
 & $nssm set $apiService AppRotateBytes 10485760 | Out-Null
 
-# Pass the .env we wrote in setup-es.ps1 to the service process.
+# Pass backend\.env (if present) to the service process. Previously populated
+# by setup-es.ps1 for ES credentials; kept for generic app config overrides.
 $envFile = Join-Path $AppDir "backend\.env"
 if (Test-Path $envFile) {
   $pairs = Get-Content $envFile | Where-Object { $_ -and -not $_.StartsWith("#") -and $_.Contains("=") }

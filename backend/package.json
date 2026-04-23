@@ -12,26 +12,39 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
-    "@elastic/elasticsearch": "^8.19.1",
     "bcrypt": "^5.1.1",
-    "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
     "js-yaml": "^4.1.1",
-    "jsonwebtoken": "^9.0.2",
     "net-snmp": "^3.26.3",
     "node-ssh": "^13.2.1",
-    "nodemon": "^3.1.9",
     "p-queue": "^8.1.0",
-    "react-icons": "^5.5.0",
     "socket.io": "^4.8.1",
-    "ssh2": "^1.16.0",
-    "ws": "^8.18.0"
+    "sqlite3": "^6.0.1"
   },
   "devDependencies": {
     "esbuild": "^0.27.4",
-    "nexe": "^5.0.0-beta.4",
+    "nodemon": "^3.1.9",
     "pkg": "^5.8.1"
+  },
+  "pkg": {
+    "assets": [
+      "node_modules/sqlite3/**/*",
+      "node_modules/sqlite3/build/Release/node_sqlite3.node",
+      "data/**",
+      ".embedded/**/*"
+    ],
+    "scripts": [
+      "node_modules/sqlite3/**/*.js",
+      "node_modules/sqlite3/**/*.json",
+      "node_modules/bindings/**/*.js",
+      "node_modules/bindings/**/*.json",
+      "node_modules/file-uri-to-path/**/*.js",
+      "node_modules/file-uri-to-path/**/*.json"
+    ],
+    "targets": [
+      "node18-win-x64"
+    ]
   }
 }

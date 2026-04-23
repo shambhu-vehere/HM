@@ -25,34 +25,32 @@ A monitoring dashboard for Probe, Message Transport, and Important Services. The
 
 - **Node.js** 18+ (LTS recommended)
 - **npm** (or yarn/pnpm)
-- **Elasticsearch 8** reachable at `http://127.0.0.1:9200` (the installer handles this for packaged installs; see [Storage](#storage) and [Running in Development](#running-in-development))
 - SSH access to Probe, Message Transport, and Important Services hosts (username/password)
+
+No external database is required. The backend keeps ephemeral state (users, audit, events, live metrics) in an in-memory store and durable metric/alert history in a local SQLite file at `backend/data/monitor.db`.
 
 ---
 
 ## Storage
 
-Audit logs, event logs, users, and probe/MT/device/switch metrics are stored in a local Elasticsearch index. Device and switch *configurations* remain on disk (`backend/data/*.json`) so they are easy to back up and edit.
+The backend keeps live state (users, audit, events, latest metric samples) in an in-memory store and durable host metric + alert history in a local SQLite file. Device and switch *configurations* remain on disk as JSON so they are easy to back up and edit.
 
-| Data                                          | Location                                    |
-|-----------------------------------------------|---------------------------------------------|
-| Audit logs                                    | ES index `vehere-audit`                     |
-| Event logs (state transitions)                | ES index `vehere-events`                    |
-| Users (credentials)                           | ES index `vehere-users`                     |
-| Probe / MT / Device / Switch metrics samples  | ES index `vehere-metrics`                   |
-| Device configuration                          | `backend/data/devices.json`                 |
-| Switch configuration                          | `backend/data/switches.json`                |
-| App configuration                             | `config.yml`                                |
+| Data                                          | Location                                                  |
+|-----------------------------------------------|-----------------------------------------------------------|
+| Audit logs / event logs / users / metrics     | in-memory (ephemeral, resets on restart)                  |
+| Host CPU / memory / disk history              | SQLite table `metrics` in `backend/data/monitor.db`       |
+| Warning / critical alerts history             | SQLite table `alerts`  in `backend/data/monitor.db`       |
+| Device configuration                          | `backend/data/devices.json`                               |
+| Switch configuration                          | `backend/data/switches.json`                              |
+| App configuration                             | `config.yml`                                              |
 
-ES connection is configured in `config.yml` under the `elasticsearch:` section, with environment variable overrides (`ES_URL`, `ES_USERNAME`, `ES_PASSWORD`, `ES_CA_FINGERPRINT`). The backend exits at startup if Elasticsearch is not reachable within `startup_timeout_seconds`.
-
-On first boot, the backend transparently migrates any existing `users.json` and `audit-logs/audit-*.csv` files into Elasticsearch and renames them to `*.migrated`.
+Set `RESET_DB_ON_START=1` to delete `monitor.db` at startup and begin fresh; otherwise the file persists across restarts.
 
 ---
 
 ## Packaged Windows install (single-file .exe)
 
-The application ships as a single Inno Setup installer that bundles Elasticsearch 8 (with its bundled JDK), a portable Node.js runtime, the backend, the compiled frontend, and [NSSM](https://nssm.cc/). The installer registers two Windows Services (`Vehere-HM-ES` and `Vehere-HM-API`), starts them, and opens the app in the default browser.
+The application ships as a single Inno Setup installer that bundles a portable Node.js runtime, the backend, the compiled frontend, and [NSSM](https://nssm.cc/). The installer registers one Windows Service (`Vehere-HM-API`), starts it, and opens the app in the default browser.
 
 ### Build the installer
 
@@ -60,25 +58,24 @@ The application ships as a single Inno Setup installer that bundles Elasticsearc
 # Prerequisites on the build machine:
 #   - Node.js + npm on PATH
 #   - Inno Setup 6 installed (ISCC.exe)
-# Downloads ES + Node + NSSM on first run and caches them in .installer-cache/.
+# Downloads portable Node + NSSM on first run and caches them in .installer-cache/.
 
 powershell -ExecutionPolicy Bypass -File scripts/build-installer.ps1
 # -> dist/Vehere-HM-Setup-<version>.exe
 ```
 
-Useful flags: `-SkipFrontend`, `-SkipBackend`, `-SkipDownloads`, `-EsVersion`, `-NodeVersion`.
+Useful flags: `-SkipFrontend`, `-SkipBackend`, `-SkipDownloads`, `-NodeVersion`.
 
 ### Install on a target Windows PC
 
 Double-click `Vehere-HM-Setup-<version>.exe`. The installer:
 
 1. Copies everything to `C:\Program Files\Vehere-HM\`.
-2. Writes `elasticsearch/config/elasticsearch.yml` bound to `127.0.0.1:9200` with security disabled (localhost-only deployment).
-3. Installs Windows Services `Vehere-HM-ES` and `Vehere-HM-API` (auto-start at boot; API depends on ES).
-4. Starts ES, waits until healthy, then starts the backend — which seeds the default admin user.
-5. Creates Start Menu and optional Desktop shortcuts that open `http://localhost:7777`.
+2. Installs the Windows Service `Vehere-HM-API` (auto-start at boot).
+3. Starts the backend — which seeds the default admin user and creates `backend/data/monitor.db`.
+4. Creates Start Menu and optional Desktop shortcuts that open `http://localhost:7777`.
 
-Uninstall via `Apps & features`; the uninstaller stops and removes both services and deletes ES data + audit logs + backend data directories.
+Uninstall via `Apps & features`; the uninstaller stops and removes the service and deletes the audit-logs and backend data directories.
 
 ### Default credentials (packaged install)
 
@@ -125,8 +122,8 @@ health-monitoring/
 |------------------|---------------------------|-------------|
 | `api`            | `host`, `port`, `prefix`, `protocol` | API bind (default 7777), path prefix (e.g. `/health_monitoring`) |
 | `gui`            | `host`, `port`, `https`, `certificate_path`, `certificate_key_path` | Frontend bind (default 8888), HTTPS, cert paths |
-| `audit_trail`    | `retention_days`, `log_dir` | Retention window (applied inside ES) + legacy CSV dir used only for first-boot migration |
-| `elasticsearch`  | `node`, `username`, `password`, `ca_fingerprint`, `index_prefix`, `startup_timeout_seconds`, `metrics_flush_interval_ms`, `metrics_retention_days`, `events_retention_days` | Elasticsearch connection + retention for metrics/events indices |
+| `audit_trail`    | `retention_days`, `log_dir` | Audit retention window + log directory on disk |
+| `elasticsearch`  | `index_prefix`, `metrics_flush_interval_ms`, `metrics_retention_days`, `events_retention_days` | Legacy section retained for stub compatibility. In-memory index prefix and retention windows for the ephemeral metric/event stores. Durable storage lives in `backend/data/monitor.db`. |
 | `server_polling` | `refresh_interval_seconds`, `concurrency` | Refresh interval and max parallel SSH connections |
 
 Probe, Message Transport, and Important Services are configured in the UI (**Configuration** tab) and stored in `backend/data/probes.json`, `backend/data/message-transport.json`, and `backend/data/important-services.json`. No restart needed after adding/editing; the API reloads from these files.
@@ -164,18 +161,13 @@ npm run sync-config
 
 ## Running in Development
 
-Elasticsearch must be running **before** `npm run dev` (the backend exits if it can't reach ES).
-
-**Easiest** — use the Windows installer once to get ES as a Windows Service, then run the backend in dev mode against it:
+No external database is needed. Simply:
 
 ```powershell
-# After the installer has run, the Windows service `Vehere-HM-ES` is already listening on 127.0.0.1:9200.
-# Stop the installer's `Vehere-HM-API` service if you want to run the backend in hot-reload mode yourself:
-Stop-Service Vehere-HM-API
 npm run dev
 ```
 
-**Alternative** — run ES manually (e.g. from a downloaded ZIP, or via Docker if Docker Desktop is available). With defaults the backend connects to `http://127.0.0.1:9200` with no credentials.
+This launches the backend (API + Socket.IO on port 7777) and the Vite dev server (GUI on port 8888). On startup the backend opens `backend/data/monitor.db` (creating it on first run). Set `RESET_DB_ON_START=1` if you want a clean database each boot.
 
 ---
 

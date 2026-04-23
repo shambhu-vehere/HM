@@ -1,9 +1,0 @@
-[
-  {
-    "id": "5e1b0aca-97ae-4f68-8f37-12409ebdd0db",
-    "name": "default",
-    "enabled": true,
-    "scriptText": "#!/bin/bash\n\n# Print the specific header as requested\necho \"COLS=ipdr0,ipdr1,ipdr2,ipdr3,ipdr4,ipdr5,ipdr6,ipdr7,ipdr8,ipdr9,dpi,ipdr,input1,input2,input3,input4,input5,Service\"\n\n# Define the paths (Bash will automatically expand the [0-9] glob)\nTARGETS=(/var/log/vehere/dpi/ipdr[0-9] /var/log/vehere/dpi/dpi /var/log/vehere/dpi/ipdr  /var/log/vehere/dpi/ipdr/input[1-5])\n\n# Check Logstash service status once (Up/Down)\nif systemctl is-active --quiet logstash; then\n    status=\"Up\"\nelse\n    status=\"Down\"\nfi\necho \"Service,$status\"\nfor dir in \"${TARGETS[@]}\"; do\n    # Check if the directory exists\n    if [ -d \"$dir\" ]; then\n        # Extract the folder name (e.g., ipdr0)\n        label=$(basename \"$dir\")\n        \n        # Count files only inside the folder\n        value=$(find \"$dir\" -maxdepth 1 -type f | wc -l)\n        \n        # Print output in Label,Value format\n        echo \"$label,$value\"\n    fi\ndone",
-    "updatedAt": "2026-03-23T07:18:27.420Z"
-  }
-]

@@ -1,3 +1,9 @@
+// Single-file-exe bootstrap: extracts embedded resources (GUI, config.yml,
+// sqlite3 native binding, data JSONs) on first launch and sets env vars.
+// No-op in dev mode. MUST be first so it runs before any other module reads
+// env vars or filesystem paths.
+import "./bootstrap.js";
+
 import express from "express";
 import cors from "cors";
 import { NodeSSH } from "node-ssh";
@@ -26,6 +32,7 @@ import { startDevicesPolling, triggerDevicesPoll } from "./utils/devicesPolling.
 import { startSwitchesPolling, triggerSwitchesPoll, getSwitchStatuses, reloadSwitches } from "./utils/switchesPolling.js";
 import { initFromConfig as initPollingConfig, getPollingConfig } from "./utils/pollingConfig.js";
 import { initElasticsearch, runRetentionCleanup } from "./utils/esClient.js";
+import { initDB as initMonitorDB, startHostMetricsLoop } from "./database/db.js";
 import { writeMetric } from "./utils/metricsLogger.js";
 import { startMetricsFlushLoop, forceFlushForShutdown } from "./utils/metricsLogger.js";
 import { emitIfChanged } from "./utils/eventLogger.js";
@@ -70,15 +77,45 @@ configureAlarms(appConfig);
 // Server polling: concurrency + refresh interval (from config.yml)
 initPollingConfig(appConfig);
 
-// Connect to Elasticsearch before starting the HTTP server. All audit/user/event/metric
-// storage runs against ES; the installer deploys ES alongside the backend as a Windows
-// Service, so startup waits up to elasticsearch.startup_timeout_seconds for it.
-await initElasticsearch(appConfig).catch((err) => {
-  console.error("\n Elasticsearch initialization failed. Backend cannot start.\n", err?.message || err);
-  process.exit(1);
-});
-await migrateUsersFromJsonIfNeeded();
-await migrateLegacyAuditCsvIfNeeded();
+// Boot the in-memory data store (legacy name kept for call-site compatibility)
+// before starting the HTTP server. Audit/user/event/metric data lives in this
+// stub for the lifetime of the process; the SQLite sidecar is additive and
+// provides durable metric/alert history in backend/data/monitor.db.
+//
+// NOTE: pkg's CJS-only bytecode engine cannot compile top-level `await`, so
+// the boot sequence is a promise chain stored in `_startupReady`. All module-
+// level express/socket/route setup below still happens synchronously — only
+// `server.listen(...)` at the bottom of this file waits on `_startupReady`
+// so the HTTP server does not accept requests before the data store and
+// migrations are ready. Behavior is unchanged for callers.
+const _startupReady = initElasticsearch(appConfig)
+  .catch((err) => {
+    console.error(
+      "\n Data store initialization failed. Backend cannot start.\n",
+      err?.message || err
+    );
+    process.exit(1);
+  })
+  // Additive: open monitor.db sidecar. Failures here are non-fatal — if the
+  // SQLite binding or file can't be opened we still serve the UI, we just
+  // skip durable metric/alert history for this session.
+  .then(() =>
+    initMonitorDB().catch((err) => {
+      console.warn(" monitor.db init threw:", err?.message || err);
+    })
+  )
+  .then(() => {
+    // Additive: start periodic local-host cpu/memory/disk sampler so there
+    // is always a durable host time series even when no switches/devices
+    // are configured. No-op if monitor.db failed to initialize.
+    try {
+      startHostMetricsLoop(15000);
+    } catch (err) {
+      console.warn(" host metrics loop start failed:", err?.message || err);
+    }
+  })
+  .then(() => migrateUsersFromJsonIfNeeded())
+  .then(() => migrateLegacyAuditCsvIfNeeded());
 startMetricsFlushLoop();
 setInterval(cleanupOldLogs, 60 * 60 * 1000);
 setInterval(() => runRetentionCleanup().catch(() => {}), 60 * 60 * 1000);
@@ -2004,7 +2041,16 @@ io.on("connection", (socket) => {
 startDevicesPolling(io);
 startSwitchesPolling(io);
 
-server.listen(API_PORT, API_HOST, (err) => {
+// Defer actually binding the port until the async boot chain above resolves,
+// so we never accept requests before the data store and migrations are ready.
+_startupReady
+  .catch((err) => {
+    console.error(" Startup failed:", err?.message || err);
+    process.exit(1);
+  })
+  .then(() => server.listen(API_PORT, API_HOST, onServerListening));
+
+function onServerListening(err) {
   if (err) {
     if (err.code === "EADDRINUSE") {
       console.error(`\n Port ${API_PORT} is already in use. Stop the other process using this port, or change api.port in config.yml.`);
@@ -2176,7 +2222,7 @@ server.listen(API_PORT, API_HOST, (err) => {
   io.emit("probeMetricsColumns", [...lastProbeMetricsColumns]);
   io.emit("mtMetricsColumns", [...lastMtMetricsColumns]);
   io.emit("probeData", [...probeData, ...logstashData]);
-});
+}
 
 for (const sig of ["SIGINT", "SIGTERM"]) {
   process.on(sig, async () => {

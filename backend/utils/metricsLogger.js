@@ -7,6 +7,7 @@
  * keep the hot path in pollers fast.
  */
 import { getClient, getIndices, getEsConfig } from "./esClient.js";
+import { insertMetrics as sqliteInsertMetrics } from "../database/db.js";
 
 let buffer = [];
 let flushTimer = null;
@@ -36,6 +37,24 @@ export function writeMetric(doc) {
   });
   if (buffer.length >= MAX_BUFFER) {
     flushNow().catch(() => {});
+  }
+
+  // Additive: mirror host-level CPU / memory / disk samples into the SQLite
+  // sidecar so there is a durable rolling history even after a restart. We
+  // only emit sparse rows here (one of cpu/memory/disk populated per call) —
+  // that's an intentional trade-off for keeping this hook non-intrusive; a
+  // small roll-up can be done at read time. Any failure is swallowed.
+  try {
+    const target = doc.target == null ? "" : String(doc.target).toLowerCase();
+    const numeric =
+      typeof doc.numeric === "number" && Number.isFinite(doc.numeric) ? doc.numeric : null;
+    if (numeric != null) {
+      if (target === "cpu") sqliteInsertMetrics(numeric, null, null);
+      else if (target === "memory" || target === "mem") sqliteInsertMetrics(null, numeric, null);
+      else if (target === "disk" || target === "storage") sqliteInsertMetrics(null, null, numeric);
+    }
+  } catch (_) {
+    // never fail the hot path on SQLite issues.
   }
 }
 

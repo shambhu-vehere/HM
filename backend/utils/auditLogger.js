@@ -1,5 +1,5 @@
 /**
- * Audit log persistence in Elasticsearch (index: `<prefix>-audit`).
+ * Audit log persistence in the in-memory store (logical index: `<prefix>-audit`).
  *
  * Public API mirrors the previous CSV-based logger so callers (routes, login
  * handler, etc.) don't change. `logAudit(...)` is fire-and-forget so requests
@@ -67,7 +67,7 @@ export async function migrateLegacyAuditCsvIfNeeded() {
       }
       fs.renameSync(filePath, `${filePath}.migrated`);
     }
-    if (total > 0) console.log(` Migrated ${total} audit entries from CSV into Elasticsearch`);
+    if (total > 0) console.log(` Migrated ${total} audit entries from CSV into the audit store`);
     return { migrated: total };
   } catch (err) {
     console.warn(" Audit CSV migration skipped:", err.message);
@@ -203,7 +203,7 @@ export async function cleanupOldLogs() {
 export function getAuditConfig() {
   const es = getEsConfig();
   return {
-    storage: "elasticsearch",
+    storage: "in-memory",
     indexName: es ? `${es.prefix}-audit` : null,
     retentionDays: RETENTION_DAYS,
     legacyLogDir: LEGACY_LOG_DIR,

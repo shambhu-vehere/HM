@@ -1,5 +1,5 @@
 /**
- * User store backed by Elasticsearch.
+ * User store backed by the in-memory data store.
  *
  * Previously a `backend/data/users.json` file. On first boot, if that file
  * exists and the ES index is empty, its contents are imported and the file

@@ -11,7 +11,7 @@ api:
   protocol: http
 gui:
   host: 0.0.0.0
-  port: 8080
+  port: 8888
   https: true
   certificate_path: /usr/local/share/ca-certificates/VEHERE.crt
   certificate_key_path: /usr/local/share/ca-certificates/VEHERE.key
@@ -30,24 +30,19 @@ alarms:
   # Minimum severity surfaced by default: "warning" (warning + critical)
   # or "critical" (critical only). Users can override per account.
   default_min_severity: warning
+# Legacy `elasticsearch:` section retained for stub compatibility only. The
+# real Elasticsearch client has been removed; the backend now boots against
+# an in-memory data store, and durable metric/alert history is written to
+# `backend/data/monitor.db` by the SQLite sidecar. Only the knobs below are
+# still read — connection/auth fields (node/username/password/ca_fingerprint)
+# are no longer consulted and have been removed.
 elasticsearch:
-  # Local single-node Elasticsearch. The installer sets these up automatically on Windows.
-  # For development, run ES locally and either put credentials here or export ES_URL / ES_USERNAME / ES_PASSWORD.
-  node: http://127.0.0.1:9200
-  username: elastic
-  # When empty, the backend reads the password from `backend/data/.es-password`
-  # (created by the installer or by the elasticsearch-reset-password tool).
-  password: ""
-  # Set to the CA cert sha256 fingerprint (from ES first-boot logs) to use https://
-  # when ES is configured with self-signed TLS. Leave empty for plain http://127.0.0.1:9200.
-  ca_fingerprint: ""
-  # Index prefix used for all vehere-* indices. Useful if sharing an ES cluster.
+  # Prefix applied to the logical in-memory indices (vehere-users, -audit,
+  # -events, -metrics). Kept configurable in case a future migration needs it.
   index_prefix: vehere
-  # Startup ping retry window. ES required: backend will exit if unreachable after this.
-  startup_timeout_seconds: 120
-  # Bulk flush interval for metrics writes.
+  # Bulk flush interval for metrics writes into the stub store.
   metrics_flush_interval_ms: 5000
-  # Retention (in days) for metric and event indices. 0 = no cleanup.
+  # Retention (in days) for the in-memory metric/event stores. 0 = no cleanup.
   metrics_retention_days: 14
   events_retention_days: 90
 server_polling:

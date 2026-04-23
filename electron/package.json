@@ -1,0 +1,75 @@
+{
+  "name": "health-monitor-desktop",
+  "productName": "Health Monitor",
+  "version": "1.0.0",
+  "description": "Electron desktop wrapper for the Health Monitor backend (release/app.exe).",
+  "main": "main.js",
+  "private": true,
+  "author": "Health Monitor Team",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64",
+    "dist:dir": "electron-builder --win --x64 --dir"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.health.monitor",
+    "productName": "Health Monitor",
+    "copyright": "Copyright ${author}",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "package.json",
+      "!node_modules/**/{CHANGELOG.md,README.md,README,readme.md,readme}",
+      "!node_modules/**/{test,__tests__,tests,powered-test,example,examples}",
+      "!node_modules/**/*.map"
+    ],
+    "extraResources": [
+      {
+        "from": "../release",
+        "to": "release",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "../logo.ico",
+        "to": "logo.ico"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "../logo.ico",
+      "artifactName": "HealthMonitor-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Health Monitor",
+      "installerIcon": "../logo.ico",
+      "uninstallerIcon": "../logo.ico",
+      "installerHeaderIcon": "../logo.ico",
+      "deleteAppDataOnUninstall": false
+    },
+    "asar": true,
+    "compression": "maximum"
+  }
+}
