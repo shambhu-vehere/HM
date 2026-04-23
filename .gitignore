@@ -78,18 +78,9 @@ backend/data/san-switches.json
 # ---------------------------------------------------------------------------
 # Packaged release output
 # ---------------------------------------------------------------------------
-# (Note: the current `release/` tree is intentionally tracked. Anything
-#  regenerated inside it at runtime should still be ignored.)
-release/backend/errorlogs.txt
-release/errorlogs.txt
-release/backend/data/storage-devices.json
-release/backend/data/ups-devices.json
-release/backend/data/packet-brokers.json
-release/backend/data/san-switches.json
-release/data/storage-devices.json
-release/data/ups-devices.json
-release/data/packet-brokers.json
-release/data/san-switches.json
+# The entire release bundle is a build artifact (compiled binaries +
+# runtime data snapshots). Rebuild locally instead of committing it.
+release/
 
 # Certificates / private keys (the shipped VEHERE.crt is downloaded via
 # the Certificate tab, not committed).
