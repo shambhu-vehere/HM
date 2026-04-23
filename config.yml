@@ -1,0 +1,62 @@
+title: Link Monitor
+companyName: Vehere Technologies Pvt Ltd
+api:
+  # Bind to 0.0.0.0 so the API is reachable from any PC on the network,
+  # not just the host that runs the backend. Firewall rules still decide
+  # what's allowed in; this just stops the socket itself from being
+  # loopback-only. Use 127.0.0.1 if you want to lock it down again.
+  host: 0.0.0.0
+  port: 7777
+  prefix: /health_monitoring
+  protocol: http
+gui:
+  host: 0.0.0.0
+  port: 8080
+  https: true
+  certificate_path: /usr/local/share/ca-certificates/VEHERE.crt
+  certificate_key_path: /usr/local/share/ca-certificates/VEHERE.key
+audit_trail:
+  retention_days: 30
+  log_dir: ./audit-logs
+alarms:
+  # Deployment-wide default retention for alarms (events with severity
+  # warning or critical). Individual users may raise this via the
+  # "Retention Settings" dialog on the Alarms page — the effective
+  # retention applied during cleanup is the MAX of every user's setting
+  # and this default, so no configured window is silently truncated.
+  default_retention_days: 30
+  # Default time window shown when the Alarms page is opened.
+  default_view_days: 7
+  # Minimum severity surfaced by default: "warning" (warning + critical)
+  # or "critical" (critical only). Users can override per account.
+  default_min_severity: warning
+elasticsearch:
+  # Local single-node Elasticsearch. The installer sets these up automatically on Windows.
+  # For development, run ES locally and either put credentials here or export ES_URL / ES_USERNAME / ES_PASSWORD.
+  node: http://127.0.0.1:9200
+  username: elastic
+  # When empty, the backend reads the password from `backend/data/.es-password`
+  # (created by the installer or by the elasticsearch-reset-password tool).
+  password: ""
+  # Set to the CA cert sha256 fingerprint (from ES first-boot logs) to use https://
+  # when ES is configured with self-signed TLS. Leave empty for plain http://127.0.0.1:9200.
+  ca_fingerprint: ""
+  # Index prefix used for all vehere-* indices. Useful if sharing an ES cluster.
+  index_prefix: vehere
+  # Startup ping retry window. ES required: backend will exit if unreachable after this.
+  startup_timeout_seconds: 120
+  # Bulk flush interval for metrics writes.
+  metrics_flush_interval_ms: 5000
+  # Retention (in days) for metric and event indices. 0 = no cleanup.
+  metrics_retention_days: 14
+  events_retention_days: 90
+server_polling:
+  refresh_interval_seconds: 10
+  concurrency: 80
+  initial_connect_delay_ms: 50
+core_polling:
+  # Devices (iLO/OS health) polling cadence in seconds. Applied live on save
+  # from Configuration → Notifications → Core Pooling.
+  devices_refresh_interval_seconds: 10
+  # Network (Switches & Ports, SNMP) polling cadence in seconds.
+  switches_refresh_interval_seconds: 30

@@ -1,0 +1,16 @@
+[
+  {
+    "host": "10.1.3.140",
+    "username": "vehere",
+    "password": "pkpkpkpkpk+s8c5M3Ej26nav5bz3J6om9SWn9ZmEzGxZcIWGJ+ufYPG0tNxmPFU59Y",
+    "isLb": false,
+    "system": "01e9eebe-10d2-4b84-8182-06d1ab13ae48"
+  },
+  {
+    "host": "10.1.3.77",
+    "username": "vehere",
+    "password": "pkpkpkpkpkN5MF9lKJXrDcV96dlET8FmkbETqz0h+f0+UWzf5UEKQYiPS4xyln2N3/",
+    "isLb": false,
+    "system": "default"
+  }
+]

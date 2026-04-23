@@ -1,0 +1,30 @@
+[
+  {
+    "host": "10.1.3.9",
+    "username": "vehere",
+    "password": "pkpkpkpkpkIt98no9mhAwB4tUmyYhTp5cnJugh7x+vc3aPh3LxSCVd7cPDU98GPIg=",
+    "isLb": false,
+    "system": "01e9eebe-10d2-4b84-8182-06d1ab13ae48"
+  },
+  {
+    "host": "10.1.3.235",
+    "username": "vehere",
+    "password": "pkpkpkpkpkWt98mjUkDNHfkU4isWCgL3z8k+ii7VXmw9WfcJnxVoc0FXP2bj+c/t/r",
+    "isLb": true,
+    "system": "6838b882-2a2f-4084-8ab6-b5b66705d1be"
+  },
+  {
+    "host": "10.1.3.140",
+    "username": "vehere",
+    "password": "pkpkpkpkpkgUPHod2YldCvoJLN+ONDCBrEkUegLnVKQiCyzSx2a0gmkfxxuiXTEY9n",
+    "isLb": false,
+    "system": "6838b882-2a2f-4084-8ab6-b5b66705d1be"
+  },
+  {
+    "host": "10.1.3.19",
+    "username": "vehere",
+    "password": "pkpkpkpkpke+XPStGwFKW3xIGWf5ngb0FphrrbCoIZNGcvdwTpfH4p3WeVVFewuSPl",
+    "isLb": false,
+    "system": "01e9eebe-10d2-4b84-8182-06d1ab13ae48"
+  }
+]

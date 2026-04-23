@@ -1,0 +1,14 @@
+{
+  "links": [
+    {
+      "id": "e74a51ef-507d-489d-9b28-01bd1cfb0bce",
+      "deviceId": "7d3fe81a-673c-4649-a8c6-809984b3975e",
+      "switchId": "cf220531-9b6a-490d-a773-f6a0627dc01b",
+      "switchIfIndex": 2,
+      "portName": "",
+      "note": "",
+      "createdAt": "2026-04-22T22:23:36.023Z",
+      "updatedAt": "2026-04-22T22:23:36.023Z"
+    }
+  ]
+}

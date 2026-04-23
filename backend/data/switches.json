@@ -1,0 +1,60 @@
+{
+  "switches": [
+    {
+      "id": "cf220531-9b6a-490d-a773-f6a0627dc01b",
+      "name": "Core-SW-01",
+      "system": "default",
+      "host": "10.1.3.82",
+      "vendor": "cisco",
+      "snmp": {
+        "version": "v2c",
+        "communityEnc": "pkpkpkpkpkqiYrV/6hxHA3khJm4hZ06z+v0NTXK6JUy6Wzjb1xZUoTUA==",
+        "port": 161,
+        "timeoutMs": 3000,
+        "retries": 1
+      },
+      "portFilter": {
+        "mode": "all",
+        "include": [],
+        "exclude": []
+      },
+      "thresholds": {
+        "cpuWarn": 75,
+        "cpuCrit": 90,
+        "memWarn": 80,
+        "memCrit": 90,
+        "portUtilWarn": 70,
+        "portUtilCrit": 90
+      }
+    },
+    {
+      "id": "1579dee1-c6f5-4472-9157-d3d201dd3043",
+      "name": "Core-SW-02",
+      "system": "default",
+      "host": "192.168.2.4",
+      "vendor": "generic",
+      "snmp": {
+        "version": "v2c",
+        "communityEnc": "pkpkpkpkpkAdFjChz1xhD2b8vuu+ypLtjxx28BlGxM67lEo7XEfaLliQ==",
+        "port": 161,
+        "timeoutMs": 3000,
+        "retries": 1
+      },
+      "portFilter": {
+        "mode": "all",
+        "include": [
+          "Port"
+        ],
+        "exclude": []
+      },
+      "thresholds": {
+        "cpuWarn": 75,
+        "cpuCrit": 90,
+        "memWarn": 80,
+        "memCrit": 90,
+        "portUtilWarn": 70,
+        "portUtilCrit": 90
+      }
+    }
+  ]
+}

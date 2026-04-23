@@ -1,0 +1,103 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-ssr/
+build/
+*.local
+# Vite / bundler caches
+.vite/
+.cache/
+*.tsbuildinfo
+
+# Coverage / test artifacts
+coverage/
+.nyc_output/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# IDE and OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Editor / scratch files
+*.bak
+*.orig
+*.tmp
+*~
+
+# ---------------------------------------------------------------------------
+# Backend runtime / generated
+# ---------------------------------------------------------------------------
+# Audit trail CSVs are generated per-day at runtime and must never be
+# committed — ignore them regardless of which directory they land in
+# (root, backend/, release/, packaged bundles, …).
+audit-logs/
+**/audit-logs/
+backend/errorlogs.txt
+
+# Per-component timer state (updated continuously; not a config artifact)
+backend/components/downTimestamps.json
+backend/components/bandwidthTimestamps.json
+
+# New auxiliary device-type inventory files written by the generic SNMP
+# device manager (Storage / UPS / Packet Broker / SAN Switch). These are
+# populated from the Configuration UI at runtime and can contain
+# site-specific IPs + encrypted SNMP communities — keep them local.
+backend/data/storage-devices.json
+backend/data/ups-devices.json
+backend/data/packet-brokers.json
+backend/data/san-switches.json
+
+# Password-at-rest encryption key — must NEVER be committed from any
+# location (backend, release bundle, tests, …). Broad pattern replaces
+# the old path-specific entries.
+**/.password-enc-key
+
+# ---------------------------------------------------------------------------
+# Packaged release output
+# ---------------------------------------------------------------------------
+# (Note: the current `release/` tree is intentionally tracked. Anything
+#  regenerated inside it at runtime should still be ignored.)
+release/backend/errorlogs.txt
+release/errorlogs.txt
+release/backend/data/storage-devices.json
+release/backend/data/ups-devices.json
+release/backend/data/packet-brokers.json
+release/backend/data/san-switches.json
+release/data/storage-devices.json
+release/data/ups-devices.json
+release/data/packet-brokers.json
+release/data/san-switches.json
+
+# Certificates / private keys (the shipped VEHERE.crt is downloaded via
+# the Certificate tab, not committed).
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Frontend
+frontend/.env
+frontend/.vite/
